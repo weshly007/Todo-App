@@ -97,7 +97,7 @@ const TodoItem = ({ todo }) => {
               <select
                 value={todo.priority}
                 onChange={(e) => handlePriorityChange(e.target.value)}
-                className="input-field px-2 py-1 text-xs"
+                className="input-field px-2 py-1 text-xs text-black"
               >
                 <option value={PRIORITY_LEVELS.LOW}>Low</option>
                 <option value={PRIORITY_LEVELS.MEDIUM}>Medium</option>

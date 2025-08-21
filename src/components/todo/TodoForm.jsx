@@ -52,11 +52,11 @@ const TodoForm = () => {
         <select
           value={priority}
           onChange={(e) => setPriority(e.target.value)}
-          className="input-field px-3 py-2 text-sm"
+          className="input-field px-3 py-2 text-sm bg-transparent"
         >
-          <option value={PRIORITY_LEVELS.LOW}>Low Priority</option>
-          <option value={PRIORITY_LEVELS.MEDIUM}>Medium Priority</option>
-          <option value={PRIORITY_LEVELS.HIGH}>High Priority</option>
+          <option value={PRIORITY_LEVELS.LOW} className="text-black">Low Priority</option>
+          <option value={PRIORITY_LEVELS.MEDIUM} className="text-black">Medium Priority</option>
+          <option value={PRIORITY_LEVELS.HIGH} className="text-black">High Priority</option>
         </select>
         
         <Button onClick={handleSubmit} variant="success" size="sm">

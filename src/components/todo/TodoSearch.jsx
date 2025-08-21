@@ -1,16 +1,18 @@
+// src/components/todo/TodoSearch.js
 import React from 'react';
 import { Search } from 'lucide-react';
-import { useTodos } from '../../hooks/useTodos';
+import { useTodoContext } from '../../context/TodoContext';
 import { useDebounce } from '../../hooks/useDebounce';
 import Input from '../common/Input';
 
 const TodoSearch = () => {
-  const { searchTerm, setSearchTerm } = useTodos();
+  const { searchTerm, dispatch } = useTodoContext();
   const debouncedSearchTerm = useDebounce(searchTerm, 300);
 
+  // Only update context state after debounce
   React.useEffect(() => {
-    setSearchTerm(debouncedSearchTerm);
-  }, [debouncedSearchTerm, setSearchTerm]);
+    dispatch({ type: 'SET_SEARCH_TERM', payload: debouncedSearchTerm });
+  }, [debouncedSearchTerm, dispatch]);
 
   return (
     <div className="mb-4">
@@ -18,7 +20,9 @@ const TodoSearch = () => {
         type="text"
         placeholder="Search tasks..."
         value={searchTerm}
-        onChange={(e) => setSearchTerm(e.target.value)}
+        onChange={(e) =>
+          dispatch({ type: 'SET_SEARCH_TERM', payload: e.target.value })
+        }
         icon={Search}
         className="w-full"
       />

@@ -1,17 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="description" content="Premium Todo App - Organize your life with style" />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <title>Premium Todo App</title>
-  </head>
-  <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-  </body>
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="Premium Todo App - Organize your life with style" />
+
+  <!-- Single favicon link we will update dynamically -->
+  <link id="favicon" rel="icon" type="image/png" href="%PUBLIC_URL%/favicon.png" />
+
+  <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+  <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+  <title>Todo App</title>
+</head>
+<body>
+  <noscript>You need to enable JavaScript to run this app.</noscript>
+  <div id="root"></div>
+
+  <!-- Animated favicon: ticking circle + check mark -->
+  <script>
+  (function () {
+    const size = 64;
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d");
+    const link =
+      document.querySelector("link[rel='icon']") ||
+      document.createElement("link");
+
+    link.rel = "icon";
+    document.head.appendChild(link);
+
+    let t = 0;
+
+    function draw() {
+      ctx.clearRect(0, 0, size, size);
+
+      // Animated gradient background circle
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, `hsl(${(t % 360)}, 80%, 60%)`); // shifting hue
+      gradient.addColorStop(1, `hsl(${(t + 180) % 360}, 80%, 50%)`);
+
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, 28, 0, Math.PI * 2);
+      ctx.fillStyle = gradient;
+      ctx.fill();
+
+      // Glowing golden checkmark
+      ctx.save();
+      ctx.shadowColor = "rgba(255, 215, 0, 0.9)"; // gold glow
+      ctx.shadowBlur = 15;
+      ctx.strokeStyle = "#FFD700"; // golden yellow
+      ctx.lineWidth = 6;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(18, 34);
+      ctx.lineTo(28, 44);
+      ctx.lineTo(46, 20);
+      ctx.stroke();
+      ctx.restore();
+
+      // Update favicon
+      link.href = canvas.toDataURL("image/png");
+      t += 2;
+      requestAnimationFrame(draw);
+    }
+
+    draw();
+  })();
+</script>
+
+
+</body>
+
+
 </html>
